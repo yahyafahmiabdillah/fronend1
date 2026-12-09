@@ -1,0 +1,203 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-09T08:57:40.616Z",
+  "title": "Design System: ClientPulse",
+  "extensions": {
+    "colorMeta": {
+      "background": {
+        "role": "neutral",
+        "displayName": "Warm Stone",
+        "canonical": "#F6F4EF",
+        "tonalRamp": ["#2A2822", "#4A473E", "#6D6960", "#928D82", "#B8B2A7", "#D6D1C6", "#EAE6DD", "#F6F4EF"]
+      },
+      "surface": {
+        "role": "neutral",
+        "displayName": "Paper Surface",
+        "canonical": "#FFFDF9",
+        "tonalRamp": ["#2D2B26", "#4D4A42", "#706C62", "#969085", "#BCB6AA", "#DBD6CB", "#EEEBE4", "#FFFDF9"]
+      },
+      "foreground": {
+        "role": "neutral",
+        "displayName": "Ledger Ink",
+        "canonical": "#171A19",
+        "tonalRamp": ["#0A0C0B", "#171A19", "#2C322F", "#46504B", "#66716C", "#8D9691", "#BCC3BF", "#E7EBE8"]
+      },
+      "accent": {
+        "role": "primary",
+        "displayName": "Signal Ultramarine",
+        "canonical": "#2B3FE4",
+        "tonalRamp": ["#111668", "#1A2699", "#2236CC", "#2B3FE4", "#5566EA", "#8390F1", "#B4BCF7", "#E1E4FD"]
+      },
+      "rail": {
+        "role": "secondary",
+        "displayName": "Ink Rail",
+        "canonical": "#151A1C",
+        "tonalRamp": ["#090C0D", "#151A1C", "#222A2E", "#303C42", "#46545C", "#65757E", "#98A6AD", "#D2DADD"]
+      },
+      "status-progress": {
+        "role": "tertiary",
+        "displayName": "Progress Blue",
+        "canonical": "#0B5FC7",
+        "tonalRamp": ["#04264F", "#084286", "#0B5FC7", "#2B7DE0", "#5A9CEA", "#8CBDF2", "#BDDAF8", "#E7F0FB"]
+      },
+      "status-review": {
+        "role": "tertiary",
+        "displayName": "Review Ochre",
+        "canonical": "#8A5A00",
+        "tonalRamp": ["#3A2600", "#5C3D00", "#8A5A00", "#B87A0A", "#D99D33", "#EABF70", "#F5DDA8", "#FBEFD5"]
+      },
+      "status-completed": {
+        "role": "tertiary",
+        "displayName": "Completed Green",
+        "canonical": "#177245",
+        "tonalRamp": ["#082F1D", "#0F4B2E", "#177245", "#249761", "#4FB985", "#84D3AC", "#B9E9D0", "#E4F2EA"]
+      },
+      "priority-high": {
+        "role": "tertiary",
+        "displayName": "Priority Red",
+        "canonical": "#AE2012",
+        "tonalRamp": ["#4A0D08", "#77150C", "#AE2012", "#D33A28", "#E56B5C", "#F09A8F", "#F8CBC4", "#FBE9E7"]
+      },
+      "background-dark": {
+        "role": "neutral",
+        "displayName": "Slate Night",
+        "canonical": "#0E1316",
+        "tonalRamp": ["#05080A", "#0E1316", "#192127", "#26333B", "#384A55", "#566B77", "#8FA0A9", "#D5DDDF"]
+      }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "Page titles only; maximum two lines." },
+      "headline": { "displayName": "Headline", "purpose": "Section titles and major panel headings." },
+      "title": { "displayName": "Title", "purpose": "Project names, card titles, and dialog titles." },
+      "body": { "displayName": "Body", "purpose": "Interface copy, descriptions, and form values." },
+      "label": { "displayName": "Label", "purpose": "Table headers, field labels, and status metadata." },
+      "figure": { "displayName": "Figure", "purpose": "Budgets, percentages, dates, counts, and identifiers." }
+    },
+    "shadows": [
+      {
+        "name": "overlay",
+        "value": "0 1px 2px rgb(23 26 25 / 0.06), 0 12px 32px -12px rgb(23 26 25 / 0.22)",
+        "purpose": "Menus, comboboxes, popovers, and hover cards that leave the page plane."
+      },
+      {
+        "name": "modal",
+        "value": "0 2px 4px rgb(23 26 25 / 0.06), 0 28px 64px -20px rgb(23 26 25 / 0.32)",
+        "purpose": "Dialogs and the command palette."
+      }
+    ],
+    "motion": [
+      { "name": "duration-fast", "value": "120ms", "purpose": "Hover and press feedback." },
+      { "name": "duration-base", "value": "180ms", "purpose": "State changes such as selection and disclosure." },
+      { "name": "duration-slow", "value": "260ms", "purpose": "Overlays and progress updates after a user action." },
+      { "name": "ease-standard", "value": "cubic-bezier(0.2, 0.8, 0.2, 1)", "purpose": "Default easing for entering and changing states." },
+      { "name": "ease-exit", "value": "cubic-bezier(0.4, 0, 1, 1)", "purpose": "Faster easing for exits and dismissals." }
+    ],
+    "breakpoints": [
+      { "name": "sm", "value": "640px" },
+      { "name": "md", "value": "768px" },
+      { "name": "lg", "value": "1024px" },
+      { "name": "xl", "value": "1280px" },
+      { "name": "content-max", "value": "1440px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The single next action in a view; signal ultramarine, 8px radius, 40px height.",
+      "html": "<button class=\"ds-btn-primary\" type=\"button\">Tambah proyek</button>",
+      "css": ".ds-btn-primary{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:40px;padding:10px 16px;border:1px solid transparent;border-radius:var(--radius-md,8px);background:var(--accent,#2b3fe4);color:var(--accent-foreground,#fff);font-family:var(--font-sans,\"Inter\",sans-serif);font-size:14px;font-weight:500;line-height:1;cursor:pointer;transition:background-color var(--duration-fast,120ms) var(--easing-standard,ease),transform var(--duration-fast,120ms) var(--easing-standard,ease)}.ds-btn-primary:hover{background:var(--accent-hover,#1f31c7)}.ds-btn-primary:active{transform:scale(.99)}.ds-btn-primary:focus-visible{outline:2px solid var(--focus-ring,#2b3fe4);outline-offset:2px}.ds-btn-primary:disabled{opacity:.45;cursor:not-allowed}"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Quiet action beside a primary button; border-led instead of filled.",
+      "html": "<button class=\"ds-btn-secondary\" type=\"button\">Ekspor</button>",
+      "css": ".ds-btn-secondary{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:40px;padding:9px 15px;border:1px solid var(--border-strong,#7a817c);border-radius:var(--radius-md,8px);background:var(--surface,#fffdf9);color:var(--foreground,#171a19);font-family:var(--font-sans,\"Inter\",sans-serif);font-size:14px;font-weight:500;line-height:1;cursor:pointer;transition:background-color var(--duration-fast,120ms) var(--easing-standard,ease),border-color var(--duration-fast,120ms) var(--easing-standard,ease)}.ds-btn-secondary:hover{background:var(--surface-sunken,#edeae3);border-color:var(--foreground,#171a19)}.ds-btn-secondary:focus-visible{outline:2px solid var(--focus-ring,#2b3fe4);outline-offset:2px}.ds-btn-secondary:disabled{opacity:.45;cursor:not-allowed}"
+    },
+    {
+      "name": "Search Field",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "40px field with a visible label, strong control boundary, and an inline search icon.",
+      "html": "<label class=\"ds-field\"><span class=\"ds-field-label\">Cari proyek</span><span class=\"ds-input-shell\"><svg class=\"ds-input-icon\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><circle cx=\"11\" cy=\"11\" r=\"7\"></circle><path d=\"m20 20-4-4\"></path></svg><input class=\"ds-input\" type=\"search\" placeholder=\"Nama proyek atau klien\" /></span></label>",
+      "css": ".ds-field{display:flex;flex-direction:column;gap:6px;width:100%;max-width:360px}.ds-field-label{font-family:var(--font-sans,\"Inter\",sans-serif);font-size:12px;font-weight:600;line-height:1.2;letter-spacing:.08em;text-transform:uppercase;color:var(--muted,#5b625e)}.ds-input-shell{position:relative;display:flex;align-items:center}.ds-input-icon{position:absolute;left:12px;width:16px;height:16px;fill:none;stroke:var(--muted,#5b625e);stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}.ds-input{width:100%;height:40px;padding:10px 12px 10px 36px;border:1px solid var(--border-strong,#7a817c);border-radius:var(--radius-md,8px);background:var(--surface,#fffdf9);color:var(--foreground,#171a19);font-family:var(--font-sans,\"Inter\",sans-serif);font-size:15px;line-height:1.4;outline:none;transition:border-color var(--duration-fast,120ms) var(--easing-standard,ease),box-shadow var(--duration-fast,120ms) var(--easing-standard,ease)}.ds-input::placeholder{color:var(--subtle,#626a65);opacity:1}.ds-input:hover{border-color:var(--muted,#5b625e)}.ds-input:focus-visible{border-color:var(--accent,#2b3fe4);box-shadow:0 0 0 2px var(--background,#f6f4ef),0 0 0 4px var(--accent,#2b3fe4)}"
+    },
+    {
+      "name": "Status Tag",
+      "kind": "chip",
+      "refersTo": "tag-status-progress",
+      "description": "Sentence-case status with a 6px dot; colour is never the only signal.",
+      "html": "<span class=\"ds-tag ds-tag-progress\"><span class=\"ds-tag-dot\"></span>In Progress</span>",
+      "css": ".ds-tag{display:inline-flex;align-items:center;gap:6px;height:24px;padding:3px 9px;border-radius:var(--radius-sm,4px);font-family:var(--font-sans,\"Inter\",sans-serif);font-size:12px;font-weight:600;line-height:1;white-space:nowrap}.ds-tag-dot{width:6px;height:6px;border-radius:999px;background:currentColor}.ds-tag-progress{background:var(--status-progress-soft,#e7f0fb);color:var(--status-progress,#0b5fc7)}"
+    },
+    {
+      "name": "Priority Indicator",
+      "kind": "chip",
+      "description": "Three ascending bars encode urgency alongside the label; high fills all three.",
+      "html": "<span class=\"ds-priority ds-priority-high\"><span class=\"ds-priority-bars\" aria-hidden=\"true\"><i></i><i></i><i></i></span>High</span>",
+      "css": ".ds-priority{display:inline-flex;align-items:center;gap:7px;font-family:var(--font-sans,\"Inter\",sans-serif);font-size:12px;font-weight:600;line-height:1.2;color:var(--priority-high,#ae2012)}.ds-priority-bars{display:inline-flex;align-items:flex-end;gap:2px;height:12px}.ds-priority-bars i{display:block;width:3px;background:currentColor;border-radius:1px;opacity:.25}.ds-priority-bars i:nth-child(1){height:6px}.ds-priority-bars i:nth-child(2){height:9px}.ds-priority-bars i:nth-child(3){height:12px}.ds-priority-high .ds-priority-bars i{opacity:1}.ds-priority-medium{color:var(--priority-medium,#8a5a00)}.ds-priority-medium .ds-priority-bars i:nth-child(1),.ds-priority-medium .ds-priority-bars i:nth-child(2){opacity:1}.ds-priority-low{color:var(--priority-low,#556069)}.ds-priority-low .ds-priority-bars i:nth-child(1){opacity:1}"
+    },
+    {
+      "name": "Project Card",
+      "kind": "card",
+      "refersTo": "card-project",
+      "description": "A flat paper card: border only, no shadow, figures aligned in mono, progress after the facts.",
+      "html": "<article class=\"ds-project-card\"><div class=\"ds-project-head\"><div><h3 class=\"ds-project-title\">Dashboard Analitik Penjualan</h3><p class=\"ds-project-client\">PT Rejeki Abadi Retail</p></div><span class=\"ds-tag ds-tag-progress\"><span class=\"ds-tag-dot\"></span>In Progress</span></div><div class=\"ds-project-meta\"><div><span class=\"ds-meta-label\">Budget</span><span class=\"ds-figure\">Rp240.000.000</span></div><div><span class=\"ds-meta-label\">Deadline</span><span class=\"ds-figure\">2027-02-15</span></div></div><div class=\"ds-project-progress\"><div class=\"ds-track\"><span style=\"width:48%\"></span></div><span class=\"ds-progress-value\">48%</span></div></article>",
+      "css": ".ds-project-card{width:100%;max-width:440px;padding:20px;border:1px solid var(--border,#ddd8ce);border-radius:var(--radius-lg,12px);background:var(--surface,#fffdf9);color:var(--foreground,#171a19);font-family:var(--font-sans,\"Inter\",sans-serif);transition:border-color var(--duration-fast,120ms) var(--easing-standard,ease)}.ds-project-card:hover{border-color:var(--border-strong,#7a817c)}.ds-project-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}.ds-project-title{margin:0 0 4px;font-family:var(--font-heading,\"Plus Jakarta Sans\",sans-serif);font-size:18px;font-weight:600;line-height:1.3;letter-spacing:-.01em}.ds-project-client{margin:0;font-size:14px;line-height:1.4;color:var(--muted,#5b625e)}.ds-project-meta{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:18px 0 16px;padding-top:16px;border-top:1px solid var(--border,#ddd8ce)}.ds-meta-label{display:block;margin-bottom:4px;font-size:12px;font-weight:600;line-height:1.2;letter-spacing:.08em;text-transform:uppercase;color:var(--subtle,#626a65)}.ds-figure{font-family:var(--font-mono,\"JetBrains Mono\",monospace);font-size:15px;font-weight:500;line-height:1.2;letter-spacing:-.02em;font-variant-numeric:tabular-nums slashed-zero}.ds-project-progress{display:flex;align-items:center;gap:10px}.ds-track{flex:1;height:6px;border-radius:4px;background:var(--surface-sunken,#edeae3);overflow:hidden}.ds-track span{display:block;height:100%;border-radius:4px;background:var(--status-progress,#0b5fc7)}.ds-progress-value{font-family:var(--font-mono,\"JetBrains Mono\",monospace);font-size:12px;font-weight:500;font-variant-numeric:tabular-nums;color:var(--muted,#5b625e)}.ds-tag{display:inline-flex;align-items:center;gap:6px;height:24px;padding:3px 9px;border-radius:var(--radius-sm,4px);font-family:var(--font-sans,\"Inter\",sans-serif);font-size:12px;font-weight:600;line-height:1;white-space:nowrap}.ds-tag-dot{width:6px;height:6px;border-radius:999px;background:currentColor}.ds-tag-progress{background:var(--status-progress-soft,#e7f0fb);color:var(--status-progress,#0b5fc7)}"
+    },
+    {
+      "name": "Active Navigation Item",
+      "kind": "nav",
+      "refersTo": "nav-item-active",
+      "description": "Ink rail navigation with a rail-active block, accent icon, and the signal trace.",
+      "html": "<nav class=\"ds-rail\" aria-label=\"Navigasi utama\"><a class=\"ds-nav-item ds-nav-item-active\" href=\"#\"><svg class=\"ds-nav-icon\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><rect x=\"4\" y=\"4\" width=\"6\" height=\"6\" rx=\"1\"></rect><rect x=\"14\" y=\"4\" width=\"6\" height=\"6\" rx=\"1\"></rect><rect x=\"4\" y=\"14\" width=\"6\" height=\"6\" rx=\"1\"></rect><rect x=\"14\" y=\"14\" width=\"6\" height=\"6\" rx=\"1\"></rect></svg><span>Proyek</span><svg class=\"ds-nav-trace\" viewBox=\"0 0 20 12\" aria-hidden=\"true\"><path d=\"M0 9h5l2-6 3 8 3-5h7\"></path><rect x=\"17\" y=\"8\" width=\"3\" height=\"3\"></rect></svg></a></nav>",
+      "css": ".ds-rail{width:248px;padding:8px;border-radius:var(--radius-lg,12px);background:var(--rail,#151a1c);font-family:var(--font-sans,\"Inter\",sans-serif)}.ds-nav-item{display:flex;align-items:center;gap:10px;height:44px;padding:10px 12px;border-radius:var(--radius-md,8px);color:var(--rail-muted,#a9b0ab);font-size:14px;font-weight:500;line-height:1;text-decoration:none;transition:background-color var(--duration-fast,120ms) var(--easing-standard,ease),color var(--duration-fast,120ms) var(--easing-standard,ease)}.ds-nav-item:hover{background:rgba(255,255,255,.06);color:var(--rail-foreground,#e9eae4)}.ds-nav-item:focus-visible{outline:2px solid var(--rail-accent,#c9ceff);outline-offset:2px}.ds-nav-item-active{background:var(--rail-active,#232b3b);color:var(--rail-foreground,#e9eae4)}.ds-nav-icon{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}.ds-nav-item-active .ds-nav-icon{color:var(--rail-accent,#c9ceff)}.ds-nav-trace{width:20px;height:12px;margin-left:auto;fill:none;stroke:var(--rail-accent,#c9ceff);stroke-width:2;stroke-linecap:square;stroke-linejoin:miter}.ds-nav-trace rect{fill:var(--rail-accent,#c9ceff);stroke:none}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Signal Ledger",
+    "overview": "ClientPulse is an operating desk, not a showcase. Its visual world borrows from two things a studio keeps close: a project ledger that is filled in by hand and a signal board that shows, at a glance, where attention is needed. The result is a warm paper ground, a deep ink navigation rail, hairline rules, and figures aligned like a financial statement. Density is deliberate: the screen should feel measured rather than empty, but every row still has room to breathe.\n\nThe system is built for repeat visits, not first impressions. Someone should be able to land on the dashboard at 9 a.m., see which project is late, and know what to do before noticing the styling. That is why the accent is rare and the status colours are treated as data. Expression lives in the precision: the exact weight shift between a project name and its client, the monospaced budget that lines up down a column, the one-pixel rule that separates a header from its rows.\n\nThe signature move is the signal trace: a 2px stepped polyline that rises in three beats and ends in a small square node. It marks the active project and the active navigation item, and it can carry an empty-state message. It never becomes wallpaper, a chart decoration, or a background pattern.",
+    "keyCharacteristics": [
+      "Warm stone light mode; quiet slate dark mode.",
+      "Ultramarine signal accent reserved for action, selection, and focus.",
+      "Ink-coloured navigation rail; warm paper content surface.",
+      "Three type voices: Jakarta for headings, Inter for interface, JetBrains Mono for figures.",
+      "Border-first depth with shadows only on overlays.",
+      "Compact 8-point rhythm, tabular numbers, and status encoded by label plus shape."
+    ],
+    "rules": [
+      { "name": "The Ten-Percent Signal Rule", "body": "Ultramarine covers no more than 10% of any viewport. Its scarcity is what makes it read as an instruction. No gradients, glows, or coloured shadows.", "section": "colors" },
+      { "name": "The Two-Channel Status Rule", "body": "Status and priority always ship as a label plus a shape: a dot for status, three ascending bars for priority. Colour is the third channel, never the only one.", "section": "colors" },
+      { "name": "The Warm Paper Rule", "body": "Light mode never uses pure white as a page or card ground; surface-raised is the only near-white step and is reserved for overlays. Dark mode never uses pure black.", "section": "colors" },
+      { "name": "The Semantic-Only Rule", "body": "Status hues never become button colours, link colours, or decorative borders. If a colour is not reporting state, it is not in the palette for that job.", "section": "colors" },
+      { "name": "The Figure Rule", "body": "Every currency amount, percentage, date, count, and identifier is set in JetBrains Mono with tabular figures. Inter may carry the label beside it, but never the number itself.", "section": "typography" },
+      { "name": "The 14px Floor Rule", "body": "Body copy is 15px; control text never goes below 14px; 12px is reserved for uppercase labels and metadata. Anything smaller is not allowed, regardless of how elegant it looks.", "section": "typography" },
+      { "name": "The Three-Voice Rule", "body": "There are exactly three families. Do not introduce a fourth for quotes, code, badges, or \"a little more personality\".", "section": "typography" },
+      { "name": "The One-Plane Rule", "body": "Data lives on one content plane. Cards may group related facts, but a card inside a card is always wrong; use a rule or a quiet sunken band instead.", "section": "layout" },
+      { "name": "The Flat-at-Rest Rule", "body": "If an element is not floating above the page, it does not cast a shadow. A card with a 1px border and a wide soft shadow is a ghost card and is not part of this system.", "section": "elevation" },
+      { "name": "The Single-Frame Rule", "body": "Every container gets either a border or a shadow, never both. Grouping inside a panel is done with spacing, a sunken band, or a hairline divider.", "section": "shapes" }
+    ],
+    "dos": [
+      "Do use figure styling for every amount, percentage, date, and count, and right-align numeric columns.",
+      "Do keep the accent below 10% of the viewport and reserve it for action, selection, and focus.",
+      "Do pair every status and priority colour with a text label and its shape (dot or bars).",
+      "Do keep one content plane: border or shadow, never both, and no nested cards.",
+      "Do verify both themes; dark mode must preserve the same hierarchy and contrast, not merely invert lightness.",
+      "Do show empty, loading, and error states with their next action and honest copy.",
+      "Do use 44×44px minimum targets for icon buttons and keep focus rings visible."
+    ],
+    "donts": [
+      "Don't use gradients, glassmorphism, coloured glows, or gradient text.",
+      "Don't use pure black, pure white page grounds, or neutral greys that belong to no warm/slate family.",
+      "Don't use status colours for primary buttons, links, or decoration.",
+      "Don't put an eyebrow or kicker above a heading; the heading carries its own weight.",
+      "Don't use a fourth typeface, script accents, or monospace for non-numeric prose.",
+      "Don't use pill-shaped primary buttons, one-sided accent borders, or cards floating on wide soft shadows.",
+      "Don't hide a table column instead of reflowing its meaning on small screens.",
+      "Don't animate entrance effects or progress on first paint; the screen must be legible before motion begins."
+    ]
+  }
+}
