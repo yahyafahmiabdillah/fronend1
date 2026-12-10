@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Skrip skill yang di-vendor bukan sumber aplikasi dan tidak ikut di-lint.
+    ".agents/**",
   ]),
 ]);
 

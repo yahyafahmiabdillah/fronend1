@@ -5,6 +5,7 @@ import {
   ArrowDownUp,
   ChevronDown,
   CircleDot,
+  Download,
   Moon,
   Plus,
   RotateCcw,
@@ -19,7 +20,9 @@ import ModalShell from "@/components/ModalShell";
 import ProjectList from "@/components/ProjectList";
 import ProjectModal from "@/components/ProjectModal";
 import StatsCards from "@/components/StatsCards";
+import Toast, { type ToastMessage } from "@/components/Toast";
 import { useProjects } from "@/hooks/useProjects";
+import { downloadProjectsCsv } from "@/lib/exportCsv";
 import {
   DEFAULT_PROJECT_FILTERS,
   PROJECT_CATEGORIES,
@@ -69,6 +72,7 @@ export default function Home() {
   const [modal, setModal] = useState<ModalState>(null);
   const [deleteTarget, setDeleteTarget] = useState<Project | null>(null);
   const [resetOpen, setResetOpen] = useState(false);
+  const [toast, setToast] = useState<ToastMessage | null>(null);
 
   const statusCounts = useMemo(() => {
     const counts: Record<ProjectStatusFilter, number> = {
@@ -131,18 +135,28 @@ export default function Home() {
     [],
   );
   const closeModal = useCallback(() => setModal(null), []);
+  const dismissToast = useCallback(() => setToast(null), []);
+
+  const showToast = useCallback((text: string): void => {
+    setToast({ id: Date.now(), text });
+  }, []);
 
   function handleSubmit(input: ProjectInput): void {
     if (modal?.mode === "edit") {
       updateProject(modal.project.id, input);
+      showToast("Proyek berhasil diperbarui.");
     } else {
       addProject(input);
+      showToast("Proyek berhasil ditambahkan.");
     }
     setModal(null);
   }
 
   function handleDeleteConfirm(): void {
-    if (deleteTarget) deleteProject(deleteTarget.id);
+    if (deleteTarget) {
+      deleteProject(deleteTarget.id);
+      showToast("Proyek berhasil dihapus.");
+    }
     setDeleteTarget(null);
   }
 
@@ -150,6 +164,17 @@ export default function Home() {
     resetToDemo();
     setFilters({ ...DEFAULT_PROJECT_FILTERS });
     setResetOpen(false);
+    showToast("Data demo berhasil dipulihkan.");
+  }
+
+  function handleExport(): void {
+    const count = visibleProjects.length;
+    if (count === 0) {
+      showToast("Tidak ada proyek untuk diekspor.");
+      return;
+    }
+    downloadProjectsCsv(visibleProjects);
+    showToast(`${count} proyek diekspor ke CSV.`);
   }
 
   function toggleTheme(): void {
@@ -201,7 +226,6 @@ export default function Home() {
             <button
               type="button"
               onClick={toggleTheme}
-              aria-label="Ganti tema terang atau gelap"
               className="flex size-10 items-center justify-center rounded-md border border-border-strong bg-surface text-muted transition-colors duration-fast ease-standard hover:bg-surface-sunken hover:text-foreground"
             >
               <Moon
@@ -214,12 +238,29 @@ export default function Home() {
                 strokeWidth={1.75}
                 aria-hidden="true"
               />
+              <span className="sr-only dark:hidden">Aktifkan mode gelap</span>
+              <span className="sr-only hidden dark:block">
+                Aktifkan mode terang
+              </span>
+            </button>
+            <button
+              type="button"
+              onClick={handleExport}
+              aria-label="Export CSV"
+              className="inline-flex size-10 items-center justify-center rounded-md border border-border-strong bg-surface text-foreground transition-colors duration-fast ease-standard hover:bg-surface-sunken md:w-auto md:px-3"
+            >
+              <Download
+                className="size-4"
+                strokeWidth={1.75}
+                aria-hidden="true"
+              />
+              <span className="ml-2 hidden md:inline">Export CSV</span>
             </button>
             <button
               type="button"
               onClick={() => setResetOpen(true)}
               aria-label="Reset demo data"
-              className="inline-flex size-10 items-center justify-center rounded-md border border-border-strong bg-surface text-foreground transition-colors duration-fast ease-standard hover:bg-surface-sunken sm:w-auto sm:px-3"
+              className="inline-flex size-10 items-center justify-center rounded-md border border-border-strong bg-surface text-foreground transition-colors duration-fast ease-standard hover:bg-surface-sunken lg:w-auto lg:px-3"
             >
               <RotateCcw
                 className="size-4"
@@ -533,6 +574,8 @@ export default function Home() {
           </div>
         </ModalShell>
       ) : null}
+
+      <Toast toast={toast} onDismiss={dismissToast} />
     </div>
   );
 }
